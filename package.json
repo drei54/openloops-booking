@@ -1,6 +1,6 @@
 {
   "name": "openloops-booking",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Appointment booking for Openloops agents: availability, booking, rescheduling and cancelling tools with confirmation, plus a ready-made booking agent.",
   "keywords": [
     "openloops",
