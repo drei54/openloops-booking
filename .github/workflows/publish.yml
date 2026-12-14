@@ -5,9 +5,11 @@ on:
   release:
     types: [published]
 
+# npm Trusted Publishing: npm trusts this workflow through GitHub's OIDC token,
+# so no npm token is stored in the repository.
 permissions:
   contents: read
-  id-token: write # lets npm sign the provenance statement for this build
+  id-token: write # proves to npm that this workflow is running, and signs the provenance statement
 
 jobs:
   publish:
@@ -17,8 +19,8 @@ jobs:
         image: mongo:7
         ports: ["27017:27017"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -30,6 +32,8 @@ jobs:
             echo "Release tag $GITHUB_REF_NAME does not match package.json version $version" >&2
             exit 1
           fi
+      - name: Use an npm that supports Trusted Publishing (11.5.1 or later)
+        run: npm install -g npm@latest
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
@@ -37,5 +41,3 @@ jobs:
           MONGODB_URI: mongodb://localhost:27017
       - run: npm run build
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

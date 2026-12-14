@@ -1,8 +1,16 @@
 {
   "name": "openloops-booking",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Appointment booking for Openloops agents: availability, booking, rescheduling and cancelling tools with confirmation, plus a ready-made booking agent.",
-  "keywords": ["openloops", "ai-agent", "booking", "appointments", "scheduling", "llm", "tools"],
+  "keywords": [
+    "openloops",
+    "ai-agent",
+    "booking",
+    "appointments",
+    "scheduling",
+    "llm",
+    "tools"
+  ],
   "license": "MIT",
   "author": "drei54",
   "repository": {
@@ -14,13 +22,26 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./mongo": { "types": "./dist/stores/mongo.d.ts", "default": "./dist/stores/mongo.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mongo": {
+      "types": "./dist/stores/mongo.d.ts",
+      "default": "./dist/stores/mongo.js"
+    },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "src", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "sideEffects": false,
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "rimraf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
@@ -32,7 +53,9 @@
     "mongodb": ">=6"
   },
   "peerDependenciesMeta": {
-    "mongodb": { "optional": true }
+    "mongodb": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/node": "^24",
@@ -43,5 +66,8 @@
     "tsx": "^4",
     "typescript": "^5"
   },
-  "publishConfig": { "access": "public", "provenance": true }
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }
